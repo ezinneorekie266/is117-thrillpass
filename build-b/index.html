@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thrill Pass - Build B</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f4f6f8;
+      color: #222;
+    }
+    main {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+    }
+    input, button {
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 16px;
+    }
+    input {
+      width: 90%;
+      max-width: 400px;
+    }
+    button {
+      cursor: pointer;
+      background: #174b38;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eef5f0;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Thrill Pass</h1>
+    <h2>Build B: Search by Location</h2>
+
+    <section>
+      <h3>Step 1: Find an Adventure</h3>
+      <p>Search for an adventure by entering a location.</p>
+      <label for="location">Enter a location:</label><br>
+      <input id="location" type="text" placeholder="Example: Sussex County, NJ">
+      <button onclick="searchAdventure()">Search</button>
+    </section>
+
+    <section id="result" aria-live="polite">
+      Your adventure search results will appear here.
+    </section>
+
+    <section id="details" hidden>
+      <h3>Step 3: Activity Details</h3>
+      <h4>Pine Ridge ATV Adventure</h4>
+      <p><strong>Location:</strong> Sussex County, New Jersey</p>
+      <p><strong>Demo price:</strong> $85 per person</p>
+      <p>Guided outdoor ATV adventure.</p>
+      <p><em>This is a fictional demonstration listing. No actual booking is available.</em></p>
+      <button onclick="saveRequest()">Submit Demo Booking Request</button>
+    </section>
+
+    <section>
+      <h3>Step 4: Booking Confirmation</h3>
+      <p id="confirmation">No saved demo request yet. Please complete the steps above.</p>
+      <button onclick="checkSavedRequest()">Check Saved Request</button>
+    </section>
+  </main>
+
+  <script>
+    function searchAdventure() {
+      const location = document.getElementById("location").value.trim();
+      const result = document.getElementById("result");
+      const details = document.getElementById("details");
+
+      if (!location) {
+        result.textContent = "Please enter a location before searching.";
+        details.hidden = true;
+        return;
+      }
+
+      if (location.toLowerCase().includes("sussex")) {
+        result.innerHTML = "<strong>Adventure found!</strong><p>Pine Ridge ATV Adventure — Sussex County, New Jersey</p><button onclick='showDetails()'>View Activity Details</button>";
+      } else {
+        result.textContent = "No demo adventures found for that location. Try Sussex County, NJ.";
+        details.hidden = true;
+      }
+    }
+
+    function showDetails() {
+      document.getElementById("details").hidden = false;
+    }
+
+    function saveRequest() {
+      const request = {
+        activity: "Pine Ridge ATV Adventure",
+        location: "Sussex County, New Jersey",
+        price: "$85 per person",
+        status: "Demo request saved",
+        approach: "Build B - Location Search"
+      };
+
+      localStorage.setItem("thrillPassBooking", JSON.stringify(request));
+      checkSavedRequest();
+    }
+
+    function checkSavedRequest() {
+      const saved = localStorage.getItem("thrillPassBooking");
+      const confirmation = document.getElementById("confirmation");
+
+      if (saved) {
+        const request = JSON.parse(saved);
+        confirmation.innerHTML =
+          "<strong>Demo request found!</strong><br>" +
+          "Activity: " + request.activity + "<br>" +
+          "Location: " + request.location + "<br>" +
+          "Price: " + request.price + "<br>" +
+          "Status: " + request.status;
+      } else {
+        confirmation.textContent = "No saved demo request yet.";
+      }
+    }
+
+    checkSavedRequest();
+  </script>
+</body>
+</html>
