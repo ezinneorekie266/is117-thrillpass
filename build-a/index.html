@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thrill Pass - Build A</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+  color: #202b38;
+}
+header {
+  background: #123b52;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+main {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 24px;
+  margin: 18px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0001;
+}
+button {
+  background: #087e8b;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 8px 4px;
+}
+button:hover { background: #075b65; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.hidden { display: none; }
+#message {
+  background: #e1f4e9;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #555;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Thrill Pass</h1>
+  <p>Find an adventure. Book the excitement.</p>
+  <p><strong>Build A: Browse by Category</strong></p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Step 1: Explore Activities</h2>
+    <p>Choose a category to discover your next adventure.</p>
+    <button onclick="showATV()">Adventure</button>
+  </section>
+
+  <section class="card hidden" id="activities">
+    <h2>Step 2: Choose an Activity</h2>
+    <p>ATV Adventures</p>
+    <p>Explore outdoor trails and enjoy an exciting ATV experience.</p>
+    <button onclick="showDetails()">View ATV Details</button>
+  </section>
+
+  <section class="card hidden" id="details">
+    <h2>Step 3: Activity Details</h2>
+    <h3>Pine Ridge ATV Adventure</h3>
+    <p><strong>Location:</strong> Sussex County, New Jersey</p>
+    <p><strong>Demo price:</strong> $85 per person</p>
+    <p><strong>Experience:</strong> Guided outdoor ATV adventure.</p>
+    <p><em>This is a fictional demonstration listing. No actual booking is available.</em></p>
+    <button onclick="saveBooking()">Submit Demo Booking Request</button>
+  </section>
+
+  <section class="card">
+    <h2>Step 4: Booking Confirmation</h2>
+    <div id="message" class="hidden" aria-live="polite"></div>
+    <button onclick="checkBooking()">Check Saved Request</button>
+  </section>
+</main>
+
+<footer>
+  <p>Thrill Pass Student Group Project | Demonstration Only</p>
+</footer>
+
+<script>
+function showATV() {
+  document.getElementById("activities").classList.remove("hidden");
+}
+
+function showDetails() {
+  document.getElementById("details").classList.remove("hidden");
+}
+
+function saveBooking() {
+  const booking = {
+    activity: "Pine Ridge ATV Adventure",
+    location: "Sussex County, New Jersey",
+    price: "$85 per person",
+    status: "Demo request saved"
+  };
+
+  localStorage.setItem("thrillPassBooking", JSON.stringify(booking));
+  checkBooking();
+}
+
+function checkBooking() {
+  const saved = localStorage.getItem("thrillPassBooking");
+  const message = document.getElementById("message");
+
+  message.classList.remove("hidden");
+
+  if (saved) {
+    const booking = JSON.parse(saved);
+    message.innerHTML =
+      "<strong>Demo request found!</strong><br>" +
+      "Activity: " + booking.activity + "<br>" +
+      "Location: " + booking.location + "<br>" +
+      "Price: " + booking.price + "<br>" +
+      "Status: " + booking.status;
+  } else {
+    message.textContent = "No saved demo request yet. Please complete the steps above.";
+  }
+}
+
+window.addEventListener("load", checkBooking);
+</script>
+
+</body>
+</html>
